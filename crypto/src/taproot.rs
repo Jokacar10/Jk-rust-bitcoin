@@ -647,6 +647,18 @@ mod tests {
 
     #[test]
     #[cfg(feature = "alloc")]
+    #[cfg(feature = "hex")]
+    fn serialized_signature_upper_hex_and_to_hex() {
+        for &want in SIG_STRINGS {
+            let sig = want.parse::<Signature>().unwrap();
+            let ser_sig = sig.serialize();
+            assert_eq!(alloc::format!("{:X}", ser_sig), want.to_ascii_uppercase());
+            assert_eq!(ser_sig.to_hex(), want);
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "alloc")]
     fn serialized_signature_debug() {
         let bytes = [0xab; 64];
         let sig = Signature::from_slice(&bytes).unwrap();
